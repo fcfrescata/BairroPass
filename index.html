@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BairroPass — Cartões de Fidelização</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 24px;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    p {
+      margin: 0 0 18px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+    .card {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .stamps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .stamp {
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      font-weight: 700;
+    }
+    .stamp.done {
+      background: #a3e635;
+      color: #111827;
+    }
+    .qr {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      flex: 1;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add {
+      background: #111827;
+      color: #ffffff;
+    }
+    .reset {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>BairroPass</h1>
+    <p>Demonstração de cartão de fidelização para comércio local. A cada 6 compras, 1 oferta.</p>
+
+    <div class="card">
+      <div class="top">
+        <strong>Café do Bairro</strong>
+        <span id="counter">0 / 6 selos</span>
+      </div>
+      <div class="stamps" id="stamps"></div>
+      <div class="qr">QR DEMO • BAIRROPASS-001</div>
+    </div>
+
+    <div class="actions">
+      <button class="add" onclick="addStamp()">+1 Selo (Demo)</button>
+      <button class="reset" onclick="resetStamps()">Repor</button>
+    </div>
+
+    <p class="note">
+      Nota: isto é uma demonstração web para mostrar às lojas. Para passes reais na Apple Wallet (.pkpass) e Google Wallet é preciso servidor/API próprio.
+    </p>
+  </div>
+
+  <script>
+    const total = 6;
+    let count = 0;
+
+    function render() {
+      document.getElementById("counter").textContent = `${count} / ${total} selos`;
+      const el = document.getElementById("stamps");
+      el.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("div");
+        d.className = "stamp" + (i < count ? " done" : "");
+        d.textContent = i < count ? "✓" : i + 1;
+        el.appendChild(d);
+      }
+    }
+
+    function addStamp() {
+      count = count >= total ? 0 : count + 1;
+      render();
+    }
+
+    function resetStamps() {
+      count = 0;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
